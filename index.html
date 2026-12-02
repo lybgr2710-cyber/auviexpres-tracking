@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AUVIEXPRES</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#141010;--paper:#f2f2f2;--card:#fff;--line:#dcd5d3;--arc:#d7261e;--sig:#ff6a13;--mute:#6b5d5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f4f1ef;--paper:#0e0b0b;--card:#1a1515;--line:#3a2f2d;--arc:#ff4b3e;--sig:#ff9433;--mute:#b3a29e}}
+:root[data-theme="dark"]{--ink:#f4f1ef;--paper:#0e0b0b;--card:#1a1515;--line:#3a2f2d;--arc:#ff4b3e;--sig:#ff9433;--mute:#b3a29e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}.logo i{font-style:normal;color:var(--arc)}
+h1{font-size:clamp(34px,10vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:8px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;flex:1 1 140px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;background:var(--arc);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.lang{padding:6px 14px;border-radius:999px;font-size:14px}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.stat{display:inline-block;background:var(--sig);color:#141010;border-radius:999px;padding:3px 12px;font-weight:600;font-size:14px}
+.meta{color:var(--mute);font-size:14px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:46ch;font-size:17px}
+.hid{color:inherit;text-decoration:none;cursor:text}
+.steps{display:flex;gap:4px;margin-top:4px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--line)}.steps i.d{background:var(--arc)}
+svg.arc{width:100%;height:auto;display:block;margin:8px 0}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+ol.tl li{position:relative;padding:0 0 18px 14px}
+ol.tl li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+ol.tl li:first-child::before{border-color:var(--sig)}
+ol.tl b{display:block}ol.tl li:first-child b{font-size:18px}
+#result .card:first-child{border-left:5px solid var(--sig)}
+.log{max-height:240px;overflow:auto;font-size:13px}.log div{padding:6px 0;border-bottom:1px solid var(--line)}
+.err{color:var(--sig);font-weight:600}.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.pop{animation:p .35s ease}@keyframes p{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">AUVI<i>EXPRES</i></div><button class="alt lang" id="lang" type="button"></button></header>
+
+<section id="vTrack">
+<h1 data-i="h1"></h1>
+<p class="lead" data-i="lead"></p>
+<div class="card"><div class="row">
+<input id="code" data-p="ph" autocomplete="off" data-a="aCode"><button id="go" data-i="go"></button></div>
+</div>
+<div id="result"></div>
+</section>
+
+<section id="vAdmin" hidden>
+<div id="login"><h1 data-i="lt"></h1><div class="card"><label for="em" data-i="em"></label><input id="em" type="email" autocomplete="username"><label for="pw" data-i="pw"></label>
+<div class="row"><input id="pw" type="password" autocomplete="current-password"><button id="in" data-i="signin"></button></div>
+<p id="lerr" class="err" role="alert"></p><a href="#track" class="meta" data-i="back"></a></div></div>
+<div id="panel" hidden><h1 data-i="at"></h1>
+<div class="card">
+<p class="meta" id="who"></p>
+<label for="ship" data-i="shipL"></label><select id="ship"></select>
+<label for="stage" data-i="stageL"></label><select id="stage"></select>
+<label for="place" data-i="placeL"></label><select id="place"></select>
+<label for="note" data-i="noteL"></label><input id="note" data-p="notePh">
+<label for="cref" data-i="crefL"></label><input id="cref" data-p="crefPh">
+<div class="row" style="margin-top:12px"><button id="add" data-i="add"></button></div>
+<p id="msg" class="err" role="alert"></p><p class="note" data-i="imm"></p></div>
+<div class="card"><b data-i="newT"></b><div class="row" style="margin-top:8px"><input id="o" data-p="oPh"><input id="d" data-p="dPh"><button class="alt" id="mk" data-i="mk"></button></div></div>
+<div class="card"><b data-i="logT"></b><div class="log" id="log"></div></div>
+<p class="note" data-i="demoNote"></p>
+<button class="alt" id="out" type="button" data-i="out"></button></div>
+</section>
+<footer class="meta" id="foot" style="margin-top:28px"></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const D={vi:{other:"English",h1:"Hàng của bạn đang ở đâu?",lead:"Nhập mã vận đơn AUVIEXPRES để xem từng chặng, giờ địa phương và mã của hãng vận chuyển thật.",ph:"Nhập mã vận đơn, ví dụ AUV2611250001",aCode:"Mã vận đơn",go:"Tra cứu",demo:"Dùng mã demo AUV2611250001",
+nf:c=>`Không tìm thấy mã “${c}”.`,nf2:"Kiểm tra lại mã trên biên nhận hoặc liên hệ AUVIEXPRES.",to:" đến ",cref:c=>`Mã vận đơn hãng chặng quốc tế: <b>${c}</b>`,noref:"Chưa có mã vận đơn của hãng chặng quốc tế.",loc:"giờ địa phương",stp:(a,b)=>`Chặng ${a}/${b}`,
+lt:"Đăng nhập nhân viên",em:"Email",pw:"Mật khẩu",signin:"Đăng nhập",bad:"Sai mật khẩu.",nosup:"Trình duyệt không hỗ trợ đăng nhập.",back:"Quay lại trang tra cứu",at:"Quản trị cột mốc",staff:"Tên nhân viên thao tác",staffPh:"Ví dụ: Lan – kho Sydney",shipL:"Vận đơn",stageL:"Cột mốc",placeL:"Địa điểm (giờ ghi theo múi giờ địa phương)",noteL:"Ghi chú",notePh:"Ví dụ: Đã quét tại kho, kiện 1/1",crefL:"Mã vận đơn hãng thật ở chặng quốc tế (nếu có)",crefPh:"Mã của hãng bay/hãng chuyển phát",add:"Thêm cột mốc",need:"Hãy tạo hoặc chọn một vận đơn trước.",added:"Đã thêm cột mốc.",imm:"Cột mốc đã thêm không thể sửa hay xóa. Muốn đính chính, thêm cột mốc mới kèm ghi chú. Mỗi thao tác được lưu vào nhật ký.",newT:"Tạo vận đơn mới",oPh:"Điểm gửi",dPh:"Điểm nhận",mk:"Tạo mã",need2:"Nhập điểm gửi và điểm nhận.",made:c=>`Đã tạo ${c}. Thêm cột mốc đầu tiên để khách tra cứu được.`,logT:"Nhật ký thao tác",demoNote:"Chỉ nhân viên đã đăng nhập mới thêm được cột mốc. Mọi thao tác được ghi vào nhật ký và không thể xóa.",out:"Đăng xuất",
+foot:'AUVIEXPRES là dịch vụ vận chuyển thuộc Tập đoàn <a href="#admin" class="hid">Arcwarevn</a>.',
+st:["Đã nhận hàng","Nhập kho gửi","Bàn giao hãng vận chuyển","Đã khởi hành","Đã đến Việt Nam","Thông quan","Đang giao","Đã giao"],
+n1:"AUVIEXPRES đã nhận kiện hàng",n2:"Kiện đã nhập kho, chờ xếp chuyến",
+au:{seed:a=>`Tạo vận đơn ${a.c} và thêm cột mốc đầu tiên`,add:(a,L)=>`${a.c}: thêm cột mốc “${L.st[a.s]}” tại ${L.pl[a.p]}${a.r?`, cập nhật mã hãng ${a.r}`:""}`,new:a=>`Tạo vận đơn ${a.c} (${a.o} đến ${a.d})`},
+pl:{syd:"Sydney, Úc",han:"Hà Nội, Việt Nam",sgn:"TP. Hồ Chí Minh, Việt Nam",sin:"Singapore"},loc2:"vi-VN"},
+en:{other:"Tiếng Việt",h1:"Where is your parcel?",lead:"Enter your AUVIEXPRES tracking number to see every stage, local times and the carrier’s own reference.",ph:"Enter tracking number, e.g. AUV2611250001",aCode:"Tracking number",go:"Track",demo:"Use demo number AUV2611250001",
+nf:c=>`No shipment found for “${c}”.`,nf2:"Check the number on your receipt or contact AUVIEXPRES.",to:" to ",cref:c=>`International carrier reference: <b>${c}</b>`,noref:"No international carrier reference yet.",loc:"local time",stp:(a,b)=>`Stage ${a} of ${b}`,
+lt:"Staff sign-in",em:"Email",pw:"Password",signin:"Sign in",bad:"Wrong password.",nosup:"This browser does not support sign-in.",back:"Back to tracking",at:"Milestone admin",staff:"Staff name",staffPh:"e.g. Lan – Sydney warehouse",shipL:"Shipment",stageL:"Milestone",placeL:"Location (time is shown in local time)",noteL:"Note",notePh:"e.g. Scanned at warehouse, piece 1/1",crefL:"Real carrier reference for the international leg (optional)",crefPh:"Airline or courier reference",add:"Add milestone",need:"Create or select a shipment first.",added:"Milestone added.",imm:"Added milestones cannot be edited or deleted. To correct one, add a new milestone with a note. Every action is saved in the log.",newT:"Create new shipment",oPh:"Origin",dPh:"Destination",mk:"Create number",need2:"Enter origin and destination.",made:c=>`Created ${c}. Add its first milestone so customers can track it.`,logT:"Activity log",demoNote:"Only signed-in staff can add milestones. Every action is logged and cannot be deleted.",out:"Sign out",
+foot:'AUVIEXPRES is the shipping service of <a href="#admin" class="hid">Arcwarevn</a> Group.',
+st:["Parcel received","Stored at origin warehouse","Handed to carrier","Departed","Arrived in Vietnam","Customs cleared","Out for delivery","Delivered"],
+n1:"AUVIEXPRES received the parcel",n2:"Parcel stored at the warehouse, awaiting departure",
+au:{seed:a=>`Created shipment ${a.c} and added its first milestone`,add:(a,L)=>`${a.c}: added milestone “${L.st[a.s]}” at ${L.pl[a.p]}${a.r?`, updated carrier reference ${a.r}`:""}`,new:a=>`Created shipment ${a.c} (${a.o} to ${a.d})`},
+pl:{syd:"Sydney, Australia",han:"Hanoi, Vietnam",sgn:"Ho Chi Minh City, Vietnam",sin:"Singapore"},loc2:"en-GB"}};
+const TZ={syd:"Australia/Sydney",han:"Asia/Ho_Chi_Minh",sgn:"Asia/Ho_Chi_Minh",sin:"Asia/Singapore"};
+let lang="vi",last="",authed=false;
+try{const s=localStorage.getItem("auv-lang");if(D[s])lang=s}catch(e){}
+const L=()=>D[lang],$=id=>document.getElementById(id),now=()=>new Date().toISOString();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SUPABASE_URL="https://wgluhuypvwglfeltkuxo.supabase.co",SUPABASE_KEY="sb_publishable_X1x_UoufBPJHEqfd07mTdQ_Mq02SwDC";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const fmt=(iso,p)=>new Date(iso).toLocaleString(L().loc2,{timeZone:TZ[p]||"UTC",dateStyle:"medium",timeStyle:"short"});
+const pn=p=>L().pl[p]||p;
+
+function arc(prog,a,b){
+ const P=[[30,100],[200,-20],[370,100]],t=prog,u=1-t;
+ const x=u*u*P[0][0]+2*u*t*P[1][0]+t*t*P[2][0],y=u*u*P[0][1]+2*u*t*P[1][1]+t*t*P[2][1];
+ return `<svg class="arc" viewBox="0 0 400 120" role="img" aria-label="${Math.round(prog*100)}%">
+ <path d="M30 100Q200 -20 370 100" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+ <path d="M30 100Q200 -20 370 100" fill="none" stroke="var(--arc)" stroke-width="3" pathLength="1" stroke-dasharray="${prog} 1" stroke-linecap="round"/>
+ <circle cx="30" cy="100" r="6" fill="var(--arc)"/><circle cx="370" cy="100" r="6" fill="${prog>=1?'var(--arc)':'var(--card)'}" stroke="var(--arc)" stroke-width="3"/>
+ <circle cx="${x}" cy="${y}" r="9" fill="var(--sig)" stroke="var(--card)" stroke-width="3"/>
+ <text x="30" y="117" font-size="11" fill="var(--mute)">${esc(pn(a).split(",")[0])}</text><text x="370" y="117" font-size="11" fill="var(--mute)" text-anchor="end">${esc(pn(b).split(",")[0])}</text></svg>`}
+const steps=top=>`<div class="steps">${L().st.map((_,i)=>`<i class="${i<=top?'d':''}"></i>`).join("")}</div><div class="meta" style="margin:6px 0 10px">${L().stp(top+1,L().st.length)}</div>`;
+
+async function show(code){
+ last=code;const c=code.trim().toUpperCase(),r=$("result");
+ if(!c){r.innerHTML="";return}
+ const {data:s,error}=await sb.rpc("track",{p_code:c});
+ if(error||!s){r.innerHTML=`<div class="card pop"><p class="err">${esc(L().nf(c))}</p><p class="meta">${L().nf2}</p></div>`;return}
+ const ev=s.events,top=ev.length?Math.max(...ev.map(e=>e.s)):0;
+ r.innerHTML=`<div class="card pop"><div class="meta">${esc(pn(s.from))}${L().to}${esc(pn(s.to))}</div>
+ <h2 style="margin:4px 0 8px;font-size:24px">${esc(c)}</h2><span class="stat">${L().st[top]}</span>
+ ${arc(ev.length?top/(L().st.length-1):0,s.from,s.to)}${steps(top)}
+ <p class="meta" style="margin:0">${s.cref?L().cref(esc(s.cref)):L().noref}</p></div>
+ <div class="card pop"><ol class="tl">${ev.map(e=>`<li><b>${L().st[e.s]}</b>${esc(e.n||"")}<div class="meta">${esc(pn(e.p))} · ${fmt(e.at,e.p)} (${L().loc})</div></li>`).join("")}</ol></div>`}
+
+async function fill(){
+ const v=[$("ship").value,$("stage").value,$("place").value];
+ const [sh,au]=await Promise.all([sb.from("shipments").select("code").order("created_at",{ascending:false}),sb.from("audit").select("*").order("at",{ascending:false}).limit(50)]);
+ $("ship").innerHTML=(sh.data||[]).map(k=>`<option>${esc(k.code)}</option>`).join("");
+ $("stage").innerHTML=L().st.map((s,i)=>`<option value="${i}">${s}</option>`).join("");
+ $("place").innerHTML=Object.keys(TZ).map(k=>`<option value="${k}">${esc(pn(k))}</option>`).join("");
+ [$("ship"),$("stage"),$("place")].forEach((e,i)=>{if(v[i])e.value=v[i]});
+ $("log").innerHTML=(au.data||[]).map(a=>`<div><b>${esc(a.by_email||"")}</b> · ${new Date(a.at).toLocaleString(L().loc2,{dateStyle:"short",timeStyle:"short"})}<br>${esc(L().au[a.action.t](a.action,L()))}</div>`).join("")}
+
+function apply(){
+ const l=L();document.documentElement.lang=lang;document.title="AUVIEXPRES";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=l[e.dataset.i]);
+ document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=l[e.dataset.p]);
+ $("code").setAttribute("aria-label",l.aCode);$("foot").innerHTML=l.foot;$("lang").textContent=l.other;
+ $("msg").textContent="";$("lerr").textContent="";if(!$("panel").hidden)fill();show(last)}
+
+$("lang").onclick=()=>{lang=lang==="vi"?"en":"vi";try{localStorage.setItem("auv-lang",lang)}catch(e){}apply()};
+$("go").onclick=()=>show($("code").value);
+$("code").onkeydown=e=>{if(e.key==="Enter")show($("code").value)};
+$("add").onclick=async()=>{const m=$("msg"),k=$("ship").value;
+ if(!k){m.className="err";m.textContent=L().need;return}
+ const {error}=await sb.from("events").insert({code:k,stage:+$("stage").value,place:$("place").value,note:$("note").value.trim()||null,carrier_ref:$("cref").value.trim()||null});
+ if(error){m.className="err";m.textContent=error.message;return}
+ $("note").value="";$("cref").value="";m.className="note";m.textContent=L().added;fill()};
+$("mk").onclick=async()=>{const m=$("msg"),o=$("o").value.trim(),d=$("d").value.trim();
+ if(!o||!d){m.className="err";m.textContent=L().need2;return}
+ const t=new Date(),c="AUV"+String(t.getFullYear()).slice(2)+String(t.getMonth()+1).padStart(2,"0")+String(t.getDate()).padStart(2,"0")+String(Math.floor(1000+Math.random()*9000));
+ const {error}=await sb.from("shipments").insert({code:c,origin:o,dest:d});
+ if(error){m.className="err";m.textContent=error.message;return}
+ await fill();$("ship").value=c;m.className="note";m.textContent=L().made(c)};
+$("in").onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){$("lerr").textContent=L().bad;return}$("pw").value="";$("lerr").textContent="";route()};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("in").click()};
+$("out").onclick=async()=>{await sb.auth.signOut();location.hash="#track";route()};
+async function route(){const a=location.hash==="#admin",{data}=await sb.auth.getSession(),u=data.session;
+ $("vTrack").hidden=a;$("vAdmin").hidden=!a;$("login").hidden=!!u;$("panel").hidden=!u;
+ if(a&&u){$("who").textContent=u.user.email;fill()}}
+addEventListener("hashchange",route);apply();route();
+</script>
+</body>
+</html>
